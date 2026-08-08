@@ -29,7 +29,7 @@
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; overflow-x:hidden; width:100%;}
 
   body{
     background-color:var(--paper);
@@ -41,31 +41,23 @@
     overflow-x:hidden;
   }
 
-  /* ============ REAL CRUMPLED PAPER TEXTURE ============ */
+  /* ============ REAL CRUMPLED PAPER TEXTURE (JS-generated canvas) ============ */
   .paper-texture{
     position:fixed;
     inset:0;
     z-index:0;
     pointer-events:none;
     background-color:var(--paper);
-    background-image:
-      radial-gradient(ellipse 500px 380px at 8% 12%, rgba(255,255,255,0.55), transparent 60%),
-      radial-gradient(ellipse 460px 400px at 92% 8%, rgba(38,36,30,0.07), transparent 55%),
-      radial-gradient(ellipse 600px 500px at 15% 85%, rgba(38,36,30,0.06), transparent 55%),
-      radial-gradient(ellipse 520px 460px at 88% 78%, rgba(255,255,255,0.45), transparent 55%),
-      radial-gradient(ellipse 700px 600px at 50% 45%, rgba(255,255,255,0.30), transparent 60%),
-      repeating-linear-gradient(78deg, rgba(38,36,30,0.045) 0px, transparent 2px, transparent 34px, rgba(38,36,30,0.03) 36px, transparent 60px),
-      repeating-linear-gradient(-63deg, rgba(255,255,255,0.35) 0px, transparent 2px, transparent 48px, rgba(38,36,30,0.03) 50px, transparent 90px),
-      repeating-linear-gradient(12deg, rgba(38,36,30,0.03) 0px, transparent 1.5px, transparent 70px, rgba(255,255,255,0.25) 71px, transparent 130px);
-    background-repeat:repeat;
-    background-size:900px 900px, 900px 900px, 900px 900px, 900px 900px, 900px 900px, 900px 900px, 900px 900px, 900px 900px;
+    background-repeat:no-repeat;
+    background-size:cover;
+    background-position:center;
   }
   .paper-grain{
     position:fixed;
     inset:0;
     z-index:1;
     pointer-events:none;
-    opacity:0.5;
+    opacity:0.22;
     mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
   }
@@ -796,7 +788,96 @@
 <button id="back-to-top" aria-label="Back to top">↑</button>
 
 <script>
-  document.documentElement.classList.add('loaded');
+  // ============ REAL PAPER TEXTURE GENERATOR (canvas-based, looks like actual crumpled paper) ============
+  function generatePaperTexture(w, h){
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+
+    const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+    baseGrad.addColorStop(0, '#EEE9DC');
+    baseGrad.addColorStop(0.5, '#E4DECC');
+    baseGrad.addColorStop(1, '#D7D0BD');
+    ctx.fillStyle = baseGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    for(let i = 0; i < 16; i++){
+      const x = Math.random() * w, y = Math.random() * h;
+      const r = 180 + Math.random() * 320;
+      const dark = Math.random() > 0.5;
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+      if(dark){
+        grad.addColorStop(0, 'rgba(110,102,82,0.14)');
+        grad.addColorStop(1, 'rgba(110,102,82,0)');
+      } else {
+        grad.addColorStop(0, 'rgba(255,253,246,0.5)');
+        grad.addColorStop(1, 'rgba(255,253,246,0)');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.lineCap = 'round';
+    for(let i = 0; i < 70; i++){
+      const x1 = Math.random() * w, y1 = Math.random() * h;
+      const angle = Math.random() * Math.PI * 2;
+      const len = 160 + Math.random() * 560;
+      const x2 = x1 + Math.cos(angle) * len, y2 = y1 + Math.sin(angle) * len;
+      const midx = (x1 + x2) / 2 + (Math.random() - 0.5) * 90;
+      const midy = (y1 + y2) / 2 + (Math.random() - 0.5) * 90;
+      const dark = Math.random() > 0.4;
+      ctx.strokeStyle = dark
+        ? `rgba(88,82,64,${0.05 + Math.random() * 0.10})`
+        : `rgba(255,255,248,${0.14 + Math.random() * 0.20})`;
+      ctx.lineWidth = 1 + Math.random() * 3.2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.quadraticCurveTo(midx, midy, x2, y2);
+      ctx.stroke();
+    }
+
+    let output = canvas;
+    try{
+      const c2 = document.createElement('canvas');
+      c2.width = w; c2.height = h;
+      const ctx2 = c2.getContext('2d');
+      ctx2.filter = 'blur(2.5px)';
+      ctx2.drawImage(canvas, 0, 0);
+      output = c2;
+    }catch(e){ /* filter not supported, use unblurred */ }
+
+    const noiseCanvas = document.createElement('canvas');
+    noiseCanvas.width = 160; noiseCanvas.height = 160;
+    const nctx = noiseCanvas.getContext('2d');
+    const imgData = nctx.createImageData(160, 160);
+    for(let i = 0; i < imgData.data.length; i += 4){
+      const v = 195 + Math.random() * 60;
+      imgData.data[i] = v; imgData.data[i+1] = v; imgData.data[i+2] = v; imgData.data[i+3] = 16;
+    }
+    nctx.putImageData(imgData, 0, 0);
+
+    const finalCtx = output.getContext('2d');
+    const pattern = finalCtx.createPattern(noiseCanvas, 'repeat');
+    finalCtx.fillStyle = pattern;
+    finalCtx.globalAlpha = 0.55;
+    finalCtx.fillRect(0, 0, w, h);
+    finalCtx.globalAlpha = 1;
+
+    return output.toDataURL('image/jpeg', 0.86);
+  }
+
+  (function applyPaperTexture(){
+    try{
+      const el = document.querySelector('.paper-texture');
+      const w = Math.min(Math.max(window.innerWidth, 900), 1800);
+      const h = Math.min(Math.max(window.innerHeight, 900), 1800);
+      const dataUrl = generatePaperTexture(w, h);
+      el.style.backgroundImage = `url(${dataUrl})`;
+    }catch(e){ /* fallback: solid paper color already set via CSS */ }
+    document.documentElement.classList.add('loaded');
+  })();
 
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
