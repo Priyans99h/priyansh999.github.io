@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyansh — Data Analyst & Automation Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F3EE;
+    --paper-alt:#E9ECE4;
+    --surface:#FFFFFF;
+    --line:#D8DCD1;
+    --ink:#1E2A3A;
+    --ink-soft:#5C6670;
+    --mustard:#B8863A;
+    --mustard-soft:#EFE0C4;
+    --sage:#4C6B58;
+    --sage-soft:#DCE6DD;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+
+  ::selection{background:var(--mustard-soft); color:var(--ink);}
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--mustard);
+    font-weight:600;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--mustard);
+    outline-offset:3px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(241,243,238,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:64px;
+  }
+  .nav-brand{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:15px;
+  }
+  .nav-brand span{color:var(--mustard);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    font-size:14px;
+    font-weight:500;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    transition:color 0.2s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  @media (max-width:640px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 72px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative;}
+
+  .fx-bar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:9px 14px;
+    max-width:560px;
+    margin-bottom:36px;
+  }
+  .fx-bar .fx-label{
+    color:var(--mustard);
+    font-weight:600;
+  }
+  .fx-bar .fx-cursor{
+    display:inline-block;
+    width:7px;
+    height:15px;
+    background:var(--sage);
+    animation:blink 1.1s steps(1) infinite;
+    vertical-align:middle;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .sheet{
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface);
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(30,42,58,0.04);
+  }
+  .sheet-header{
+    display:grid;
+    grid-template-columns:44px 1fr;
+  }
+  .col-index{
+    background:var(--paper-alt);
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .col-letters{
+    display:grid;
+    grid-template-columns:1fr;
+    border-bottom:1px solid var(--line);
+    background:var(--paper-alt);
+  }
+  .letters-row{
+    display:flex;
+  }
+  .letter-cell{
+    flex:1;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    padding:8px 0;
+    border-right:1px solid var(--line);
+  }
+  .letter-cell:last-child{border-right:none;}
+
+  .sheet-body{
+    display:grid;
+    grid-template-columns:44px 1fr;
+  }
+  .row-numbers{
+    background:var(--paper-alt);
+    border-right:1px solid var(--line);
+  }
+  .row-num{
+    height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+  }
+  .row-num:last-child{border-bottom:none;}
+
+  .cell-block{
+    display:flex;
+    flex-direction:column;
+  }
+  .cell-row{
+    min-height:64px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    padding:0 24px;
+  }
+  .cell-row:last-child{border-bottom:none;}
+  .cell-row.tall{min-height:96px;}
+  .cell-row.name-row{
+    background:var(--mustard-soft);
+  }
+  .cell-row.name-row h1{
+    font-size:44px;
+    line-height:1.05;
+  }
+  .cell-row.title-row .mono{
+    font-size:14px;
+    color:var(--sage);
+    font-weight:600;
+  }
+  .cell-row.desc-row p{
+    font-size:15px;
+    color:var(--ink-soft);
+    max-width:520px;
+  }
+  @media (max-width:640px){
+    .cell-row.name-row h1{font-size:32px;}
+    .cell-row{padding:0 14px;}
+  }
+
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 20px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    border:1px solid transparent;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{box-shadow:0 4px 12px rgba(30,42,58,0.25);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border-color:var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:72px 0;}
+  .section-head{
+    margin-bottom:40px;
+  }
+  .section-head h2{
+    font-size:30px;
+    margin-top:8px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .about-grid p{
+    font-size:16px;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+  }
+  .stat-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:20px;
+    margin-bottom:12px;
+  }
+  .stat-card .mono{
+    font-size:12px;
+    color:var(--mustard);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  .stat-card p{
+    margin:6px 0 0;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .skill-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:24px;
+  }
+  .skill-card .tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    padding:3px 9px;
+    border-radius:4px;
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  .tag-a{background:var(--mustard-soft); color:var(--mustard);}
+  .tag-b{background:var(--sage-soft); color:var(--sage);}
+  .tag-c{background:#E4E8F0; color:#3A4E7A;}
+  .skill-card h3{
+    font-size:19px;
+    margin-bottom:10px;
+  }
+  .skill-list{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .skill-list li{
+    font-size:13px;
+    background:var(--paper-alt);
+    padding:5px 10px;
+    border-radius:5px;
+    color:var(--ink-soft);
+  }
+  @media (max-width:760px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-row{
+    display:grid;
+    grid-template-columns:48px 1fr;
+    border-top:1px solid var(--line);
+    padding:28px 0;
+    gap:20px;
+  }
+  .project-row:last-child{border-bottom:1px solid var(--line);}
+  .project-id{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    padding-top:4px;
+  }
+  .project-row h3{
+    font-size:21px;
+    margin-bottom:8px;
+  }
+  .project-row p{
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:640px;
+    margin-bottom:12px;
+  }
+  .project-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .project-meta span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    padding:4px 9px;
+    border-radius:4px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- EDU & CERT ---------- */
+  .split-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .info-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:24px;
+  }
+  .info-card h3{
+    font-size:17px;
+    margin-bottom:16px;
+  }
+  .info-item{
+    padding:14px 0;
+    border-top:1px solid var(--line);
+  }
+  .info-item:first-of-type{border-top:none; padding-top:0;}
+  .info-item .role{
+    font-weight:600;
+    font-size:14.5px;
+  }
+  .info-item .org{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  @media (max-width:760px){
+    .split-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:14px;
+    padding:56px 44px;
+    text-align:center;
+  }
+  .contact .eyebrow{color:#D9B778;}
+  .contact h2{
+    color:var(--paper);
+    font-size:32px;
+    margin:10px 0 16px;
+  }
+  .contact p{
+    color:#B7BFC9;
+    max-width:480px;
+    margin:0 auto 28px;
+    font-size:15px;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .contact-links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    padding:10px 18px;
+    border-radius:6px;
+    text-decoration:none;
+    transition:background 0.2s ease;
+  }
+  .contact-links a:hover{background:rgba(255,255,255,0.12);}
+
+  footer{
+    text-align:center;
+    padding:32px 0 48px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-brand">priyansh<span>.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="fx-bar">
+      <span class="fx-label">fx</span>
+      <span>=CONCAT("Priyansh", " → Data Analyst, Automation & App Dev")</span>
+      <span class="fx-cursor"></span>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="col-index"></div>
+        <div class="col-letters">
+          <div class="letters-row">
+            <div class="letter-cell">A</div>
+            <div class="letter-cell">B</div>
+            <div class="letter-cell">C</div>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="row-numbers">
+          <div class="row-num">1</div>
+          <div class="row-num">2</div>
+          <div class="row-num">3</div>
+        </div>
+        <div class="cell-block">
+          <div class="cell-row name-row">
+            <h1>Priyansh</h1>
+          </div>
+          <div class="cell-row title-row">
+            <span class="mono">Data Analyst · Excel &amp; Word Automation · Flutter Developer</span>
+          </div>
+          <div class="cell-row desc-row tall">
+            <p>M.Sc. Applied Statistics &amp; Data Science graduate who turns messy spreadsheets, documents, and app ideas into clean, working systems — with a Power BI certification and a builder's instinct for shipping real projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">01 — About</span>
+      <h2>Analytical by training, hands-on by habit</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a recent M.Sc. Applied Statistics &amp; Data Science graduate from MIT ADT University, Pune, with a B.Sc. IT foundation from Atmiya University, Rajkot. My work sits at the intersection of data, documents, and applications — I'm equally comfortable building an ML pipeline, structuring a Power BI dashboard, cleaning up a client's Excel workbook, or shipping a Flutter app end to end.</p>
+        <p>I care about the details that make work usable — a formula that won't break next month, a document that's actually easy to read, an app that works offline when the network doesn't. That instinct comes from building real projects for real users, not just coursework.</p>
+      </div>
+      <div>
+        <div class="stat-card">
+          <span class="mono">Focus</span>
+          <p>Data Analysis · Excel/Word Automation · Python &amp; ML · Flutter App Development</p>
+        </div>
+        <div class="stat-card">
+          <span class="mono">Based in</span>
+          <p>Pune, Maharashtra, India</p>
+        </div>
+        <div class="stat-card">
+          <span class="mono">Currently</span>
+          <p>Open to freelance work and full-time Data Analyst / Python-ML roles</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--paper-alt);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">02 — Skills</span>
+      <h2>What I bring to a project</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="tag tag-a">Office Automation</span>
+        <h3>Excel &amp; Word</h3>
+        <ul class="skill-list">
+          <li>Pivot Tables</li>
+          <li>VLOOKUP/XLOOKUP</li>
+          <li>Dashboards</li>
+          <li>Data Cleaning</li>
+          <li>Mail Merge</li>
+          <li>Templates &amp; Reports</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <span class="tag tag-b">Data Science</span>
+        <h3>Analytics &amp; ML</h3>
+        <ul class="skill-list">
+          <li>Python</li>
+          <li>SQL</li>
+          <li>Power BI</li>
+          <li>Machine Learning</li>
+          <li>NLP</li>
+          <li>Statistics</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <span class="tag tag-c">App Development</span>
+        <h3>Flutter &amp; Backend</h3>
+        <ul class="skill-list">
+          <li>Flutter</li>
+          <li>Firebase</li>
+          <li>SQLite</li>
+          <li>Django</li>
+          <li>REST APIs</li>
+          <li>Offline-first Design</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">03 — Projects</span>
+      <h2>Things I've built</h2>
+    </div>
+
+    <div class="project-row">
+      <div class="project-id mono">01</div>
+      <div>
+        <h3>IntegriCheck</h3>
+        <p>A Flask-based plagiarism and AI-text detection system combining TF-IDF, MinHash LSH, and Sentence-BERT with an 18-feature ML ensemble — achieving 87% accuracy and a 0.94 ROC-AUC score.</p>
+        <div class="project-meta">
+          <span>Flask</span>
+          <span>Sentence-BERT</span>
+          <span>ML Ensemble</span>
+          <span>NLP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-id mono">02</div>
+      <div>
+        <h3>Pitrukrupa Oil Mill Management System</h3>
+        <p>A production Flutter app built for a real client, with offline-first architecture using SQLite and Firebase sync — handling day-to-day operations even without a stable connection.</p>
+        <div class="project-meta">
+          <span>Flutter</span>
+          <span>Firebase</span>
+          <span>SQLite</span>
+          <span>Offline-first</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-id mono">03</div>
+      <div>
+        <h3>AttendEase</h3>
+        <p>A Flutter-based attendance tracking app with Firebase Authentication and Firestore, built for smooth, real-time record-keeping.</p>
+        <div class="project-meta">
+          <span>Flutter</span>
+          <span>Firebase Auth</span>
+          <span>Firestore</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" style="background:var(--paper-alt);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">04 — Education &amp; Certifications</span>
+      <h2>Academic background</h2>
+    </div>
+    <div class="split-grid">
+      <div class="info-card">
+        <h3>Education</h3>
+        <div class="info-item">
+          <div class="role">M.Sc. Applied Statistics &amp; Data Science</div>
+          <div class="org">MIT ADT University, Pune</div>
+        </div>
+        <div class="info-item">
+          <div class="role">B.Sc. Information Technology</div>
+          <div class="org">Atmiya University, Rajkot</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>Certifications</h3>
+        <div class="info-item">
+          <div class="role">Multimodal Analytics Using Generative AI</div>
+          <div class="org">MIT ADT University</div>
+        </div>
+        <div class="info-item">
+          <div class="role">Data Visualization using Power BI</div>
+          <div class="org">MIT ADT University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <span class="eyebrow">05 — Contact</span>
+      <h2>Let's work together</h2>
+      <p>Available for freelance Excel/Word projects, data analysis work, and full-time opportunities. Reach out anytime.</p>
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com">your.email@example.com</a>
+        <a href="tel:+910000000000">+91 00000 00000</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Fiverr Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Priyansh · Built with care
+</footer>
+
+</body>
+</html>
